@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+:root {
+  --toss-black: #191f28;
+  --toss-gray: #4e5968;
+  --toss-light-gray: #f2f4f6;
+  --toss-white: #ffffff;
+}
+
+body {
+  @apply bg-white text-[#191f28] antialiased;
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+}
+
+.toss-card {
+  @apply bg-white rounded-[20px] p-6 shadow-[0px_2px_12px_rgba(0,0,0,0.04)] border border-[#f2f4f6];
+}
+
+.toss-btn-primary {
+  @apply bg-black text-white px-6 py-3 rounded-[12px] font-semibold transition-all hover:opacity-90 active:scale-95 disabled:bg-gray-400;
+}
+
+.toss-btn-secondary {
+  @apply bg-[#f2f4f6] text-[#4e5968] px-6 py-3 rounded-[12px] font-semibold transition-all hover:bg-[#ebedf0] active:scale-95;
+}

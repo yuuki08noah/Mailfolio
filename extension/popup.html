@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mailfolio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="popup-shell">
+    <header class="popup-header">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+          <polyline points="22,6 12,13 2,6"></polyline>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">Mailfolio</div>
+        <div class="brand-subtitle">Gmail extraction & inbox analysis</div>
+      </div>
+    </header>
+
+    <section class="status-panel">
+      <div class="status-row">
+        <span id="status-text">Ready</span>
+        <span id="analysis-state-text" class="state-pill">Waiting for Gmail</span>
+      </div>
+      <div class="signal-context">
+        <div class="context-label">Current tab</div>
+        <div id="current-tab-text" class="context-value">No Gmail thread detected yet</div>
+      </div>
+      <div class="badge-row" id="badges-container"></div>
+    </section>
+
+    <section id="error-banner" class="error-banner" hidden>
+      <span id="error-text"></span>
+    </section>
+
+    <section class="actions-row">
+      <button id="refresh-btn" class="btn btn-ghost">Refresh</button>
+      <button id="analyze-btn" class="btn btn-primary">Analyze Inbox</button>
+    </section>
+
+    <section class="summary-card">
+      <div class="section-title">Analysis</div>
+      <div id="analysis-summary" class="summary-text">Analyze your inbox to generate a summary.</div>
+      <div id="backend-text" class="backend-text">Backend idle</div>
+    </section>
+
+    <section class="signals-section">
+      <div class="section-header">
+        <div>
+          <div class="section-title">Recent extracted emails</div>
+          <div class="section-caption">Signals from the current Gmail tab</div>
+        </div>
+        <span class="section-chip" id="state-chip-text">Waiting for Gmail</span>
+      </div>
+
+      <div id="signals-list" class="signals-list"></div>
+      <div id="empty-state" class="empty-state">
+        Open an email in Gmail to extract subject, sender, recipients, snippet, timestamp, and labels.
+      </div>
+    </section>
+
+    <footer class="popup-footer">
+      <button id="webapp-btn" class="btn btn-secondary">Open Web App</button>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
